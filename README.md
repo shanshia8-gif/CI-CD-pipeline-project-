@@ -41,6 +41,9 @@ GitHub → Jenkins → Docker → Ansible → Application Server
 ## Project Structure
 
 ```text
+## Project Structure
+
+```text
 CI-CD-pipeline-project/
 │
 ├── Jenkinsfile
@@ -50,4 +53,4 @@ CI-CD-pipeline-project/
 └── ansible/
     ├── inventory
     └── deploy.yml
-This project demonstrates the automation of the software delivery lifecycle using Jenkins, Docker, and Ansible. The CI/CD pipeline reduces manual deployment effort by automating the process from source code changes to application deployment.
+    This project demonstrates the automation of the software delivery lifecycle using Jenkins, Docker, and Ansible. The CI/CD pipeline reduces manual deployment effort by automating the process from source code changes to application deployment.
