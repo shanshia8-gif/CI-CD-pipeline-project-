@@ -1,31 +1,52 @@
-# End-to-End CI/CD Pipeline
+# End-to-End CI/CD Pipeline Implementation
 
 ## Project Overview
-Automated application build, testing, containerization, and deployment using Jenkins, GitHub, Docker, Ansible, and AWS EC2.
 
-## Technologies
-- AWS EC2
+This project demonstrates an end-to-end CI/CD pipeline for automating the build, containerization, and deployment of a web application.
+
+The pipeline integrates GitHub, Jenkins, Docker, and Ansible to automate the software delivery lifecycle from source code changes to application deployment.
+
+## Architecture
+
+GitHub → Jenkins → Docker → Ansible → Application Server
+
+## Technology Stack
+
 - Jenkins
 - GitHub
 - Docker
 - Ansible
 - Linux
+- Nginx
 
-## Pipeline Flow
-Developer → GitHub → Jenkins → Build → Test → Docker Build → Ansible Deployment → EC2
+## CI/CD Workflow
+
+1. Developers push code changes to GitHub.
+2. GitHub triggers the Jenkins pipeline through a webhook.
+3. Jenkins checks out the source code.
+4. The application is built and tested.
+5. Jenkins builds a Docker image using the Dockerfile.
+6. The application is containerized using Docker.
+7. Ansible automates server configuration and application deployment.
+8. The application is deployed and made available to users.
+
+## Pipeline Stages
+
+- **Checkout** – Retrieves the source code from GitHub.
+- **Build** – Builds the application.
+- **Test** – Validates the application.
+- **Docker Build** – Creates a Docker image.
+- **Deployment** – Uses Ansible to automate application deployment.
 
 ## Project Structure
-- Jenkinsfile - CI/CD pipeline
-- Dockerfile - Docker image configuration
-- index.html - Application
-- ansible/ - Deployment automation
 
-## How It Works
-1. Code is pushed to GitHub.
-2. Jenkins checks out the source code.
-3. Jenkins builds and tests the application.
-4. Docker containerizes the application.
-5. Ansible deploys the application to the target EC2 server.
-
-## Result
-Successfully automated application deployment using a CI/CD pipeline.
+```text
+CI-CD-pipeline-project/
+│
+├── Jenkinsfile
+├── Dockerfile
+├── index.html
+│
+└── ansible/
+    ├── inventory
+    └── deploy.yml
