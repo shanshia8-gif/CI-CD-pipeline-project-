@@ -1,20 +1,17 @@
 ---
-- name: Deploy Application
-  hosts: all
+- name: Deploy application
+  hosts: local
   become: yes
 
   tasks:
-    - name: Update apt packages
+    - name: Install Docker
       apt:
+        name: docker.io
+        state: present
         update_cache: yes
 
-    - name: Install Nginx
-      apt:
-        name: nginx
-        state: present
-
-    - name: Start Nginx
+    - name: Start Docker service
       service:
-        name: nginx
+        name: docker
         state: started
         enabled: yes
